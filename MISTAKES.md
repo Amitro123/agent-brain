@@ -12,6 +12,15 @@ This file is the *inbox*. It is not meant to be read top-to-bottom for context â
 
 <!-- mistake-brain: new entries are inserted immediately below this line -->
 
+## [2026-12-05 08:05] mistake-brain skill description exceeded the 1024-character limit
+- **Type:** mistake
+- **What happened:** The `description` in `.claude/skills/mistake-brain/SKILL.md` had grown to 1216 characters, over the 1024-character Agent Skills limit. An external skill indexer (org-context) skipped the skill as `field_too_long`, so it was invisible to capability search. Shortened it to 749 characters and left the procedure details in the body.
+- **Root cause:** Procedure detail (file paths, env flags, command list) was added to the frontmatter description instead of the skill body, and nothing checked the field length.
+- **Consequence:** Tools that enforce the spec limit silently dropped the skill; Claude Code itself still loaded it, so nothing looked broken locally.
+- **Prevention rule:** Keep a skill description to when-to-use triggers under 1024 characters; put how-it-works detail in the SKILL.md body.
+- **PARA route:** unrouted
+- **Status:** unrouted
+
 ## [2026-08-15 17:00] Kept the MISTAKES.md filename when generalizing to 4 entry types
 - **Type:** decision
 - **What happened:** While generalizing this skill's log from mistake-only to four types (mistake/success/decision/handoff), considered renaming the file (e.g. `EVENTS.md`, `MEMORY-LOG.md`) to match the broader scope, then decided against it.
